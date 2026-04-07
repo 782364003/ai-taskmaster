@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI TaskMaster - 智能任务管理系统
 
-## Getting Started
+基于 Next.js + TypeScript + Tailwind CSS 构建的现代化 AI 智能任务管理系统。
 
-First, run the development server:
+## 功能特性
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **AI 智能拆解** — 输入自然语言描述，AI 自动拆解为可执行的子任务
+- **拖拽看板** — 基于 @dnd-kit 的任务看板，支持拖拽排序和跨列移动
+- **数据仪表盘** — Recharts 可视化图表展示完成率、优先级分布等
+- **暗黑模式** — 深蓝+紫色主题，支持亮/暗模式切换
+- **响应式设计** — 完美适配桌面端和移动端
+- **数据持久化** — localStorage 自动保存（可替换为 Supabase）
+
+## 技术栈
+
+| 技术 | 用途 |
+|------|------|
+| Next.js 16 (App Router) | 前端框架 |
+| React 19 | UI 库 |
+| TypeScript | 类型安全 |
+| Tailwind CSS v4 | 样式系统 |
+| shadcn/ui 风格组件 | UI 组件 |
+| Zustand | 全局状态管理 |
+| @dnd-kit | 拖拽交互 |
+| Recharts | 数据可视化 |
+| Lucide React | 图标 |
+
+## 项目结构
+
+```
+├── app/
+│   ├── globals.css          # 全局样式与主题变量
+│   ├── layout.tsx           # 根布局
+│   └── page.tsx             # 主页面（仪表盘 + 看板）
+├── components/
+│   ├── ui/                  # shadcn/ui 风格基础组件
+│   │   ├── button.tsx
+│   │   ├── card.tsx
+│   │   ├── input.tsx
+│   │   ├── textarea.tsx
+│   │   ├── badge.tsx
+│   │   ├── dialog.tsx
+│   │   └── progress.tsx
+│   ├── AITaskBreakdown.tsx  # AI 智能拆解组件
+│   ├── Dashboard.tsx        # 数据仪表盘
+│   ├── TaskBoard.tsx        # 任务看板（拖拽）
+│   ├── TaskCard.tsx         # 任务卡片
+│   ├── TaskDialog.tsx       # 任务编辑弹窗
+│   └── ThemeProvider.tsx    # 主题管理
+└── lib/
+    ├── types.ts             # 类型定义
+    ├── utils.ts             # 工具函数
+    ├── store.ts             # Zustand 状态管理
+    └── mock-ai.ts           # 模拟 AI API
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 快速开始
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# 安装依赖
+npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 启动开发服务器
+npm run dev
 
-## Learn More
+# 构建生产版本
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+打开 [http://localhost:3000](http://localhost:3000) 查看应用。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 使用说明
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **AI 拆解任务**：在顶部输入框输入任务描述（如"准备 Q3 汇报"），点击"AI 拆解"
+2. **管理任务**：在看板中拖拽任务卡片进行排序或移动到其他列
+3. **编辑任务**：悬停任务卡片，点击编辑图标修改详情
+4. **查看数据**：仪表盘展示任务完成率和优先级分布
+5. **切换主题**：点击右上角的太阳/月亮图标切换亮暗模式
